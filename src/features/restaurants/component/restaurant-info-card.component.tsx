@@ -1,6 +1,9 @@
 import { Text } from "react-native";
 import { Card } from "react-native-paper";
 import { styled } from "styled-components/native";
+import star from "../../../../assets/svg/star.js";
+
+import { SvgXml } from "react-native-svg";
 
 const restaurant = {
   name: "Farmhouse Kitchen Thai Cuisine",
@@ -13,6 +16,16 @@ const restaurant = {
   isClosedTemporarily: false,
 };
 
+const Info = styled.View`
+  padding: ${(props) => props.theme.space[3]};
+`;
+
+const Rating = styled.View`
+  flex-direction: row;
+  padding-top: ${(props) => props.theme.space[2]};
+  padding-bottom: ${(props) => props.theme.space[2]};
+`;
+
 const RestaurantCard = styled(Card)`
   background-color: ${(props) => props.theme.colors.bg.primary};
   margin-bottom: ${(props) => props.theme.size[1]};
@@ -22,19 +35,32 @@ const RestaurantCardCover = styled(Card.Cover)`
   background-color: ${(props) => props.theme.colors.bg.primary};
 `;
 const TitleText = styled(Text)`
-  padding: ${(props) => props.theme.space[3]};
+  color: ${(props) => props.theme.colors.ui.primary};
+  font-family: ${(props) => props.theme.fonts.heading};
+  font-size: ${(props) => props.theme.fontSize.body};
+`;
+const Address = styled(Text)`
   color: ${(props) => props.theme.colors.ui.primary};
   font-family: ${(props) => props.theme.fonts.body};
-  font-size: ${(props) => props.theme.fontSize.body};
+  font-size: ${(props) => props.theme.fontSize.caption};
 `;
 
 export const RestaurantInfoCard = () => {
   const { name, icon, photo, address, isOpenNow, rating, isClosedTemporarily } =
     restaurant;
+  const ratingArray = Array.from(new Array(Math.floor(rating)));
   return (
     <RestaurantCard elevation={5}>
       <RestaurantCardCover source={{ uri: photo }} />
-      <TitleText>{name}</TitleText>
+      <Info>
+        <TitleText>{name}</TitleText>
+        <Rating>
+          {ratingArray.map((_, index) => (
+            <SvgXml key={index} xml={star} width={20} height={20} />
+          ))}
+        </Rating>
+        <Address>{address}</Address>
+      </Info>
     </RestaurantCard>
   );
 };
