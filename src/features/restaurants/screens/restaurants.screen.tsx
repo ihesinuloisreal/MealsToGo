@@ -1,37 +1,32 @@
-import React, { useState } from "react";
-import { StyleSheet, View } from 'react-native';
-import { Searchbar } from 'react-native-paper';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useState } from "react";
+import { View } from "react-native";
+import { Searchbar } from "react-native-paper";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { styled } from "styled-components/native";
 import { RestaurantInfoCard } from "../component/restaurant-info-card.component";
 
-export const RestaurantsScreen = () => {
-    const [searchQuery, setSearchQuery] = useState('');
-    return (
-        <SafeAreaView style={styles.container}>
-                <View style={styles.search}>
-                  <Searchbar
-                    value={searchQuery}
-                    onChangeText={setSearchQuery}
-                  />
-                </View>
-                <View style= {styles.list}>
-                  <RestaurantInfoCard/>
-                </View>
-                
-              </SafeAreaView>
-    )
-};
+const SafeAreaViewContainer = styled(SafeAreaView)`
+  flex: 1;
+`;
+const SearchView = styled(View)`
+  padding: ${(props) => props.theme.space[3]};
+`;
+const ListView = styled(View)`
+  flex: 1;
+  background-color: ${(props) => props.theme.colors.bg.primary};
+  padding: ${(props) => props.theme.space[3]};
+`;
 
-const styles = StyleSheet.create({
- container: {
-  flex: 1,
- },
- search: {
-  padding: 16,
- },
- list: {
-  flex:1, 
-  backgroundColor: 'blue', 
-  padding: 16
- }
-});
+export const RestaurantsScreen = () => {
+  const [searchQuery, setSearchQuery] = useState("");
+  return (
+    <SafeAreaViewContainer>
+      <SearchView>
+        <Searchbar value={searchQuery} onChangeText={setSearchQuery} />
+      </SearchView>
+      <ListView>
+        <RestaurantInfoCard />
+      </ListView>
+    </SafeAreaViewContainer>
+  );
+};
