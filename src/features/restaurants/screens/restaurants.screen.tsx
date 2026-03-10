@@ -10,6 +10,12 @@ const SafeAreaViewContainer = styled(SafeAreaView)`
 `;
 const SearchView = styled(View)`
   padding: ${(props) => props.theme.space[3]};
+  color: ${(props) => props.theme.colors.ui.primary};
+`;
+const SearchbarContainer = styled(Searchbar)`
+  background-color: ${(props) => props.theme.colors.bg.primary};
+  border: 2px solid ${(props) => props.theme.colors.ui.primary};
+  border-radius: 15px;
 `;
 const ListView = styled(View)`
   flex: 1;
@@ -22,7 +28,7 @@ export const RestaurantsScreen = () => {
   return (
     <SafeAreaViewContainer>
       <SearchView>
-        <Searchbar value={searchQuery} onChangeText={setSearchQuery} />
+        <SearchbarContainer value={searchQuery} onChangeText={setSearchQuery} />
       </SearchView>
       <ListView>
         <RestaurantInfoCard />
