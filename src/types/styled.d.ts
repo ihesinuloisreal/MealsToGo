@@ -30,7 +30,7 @@ declare module "styled-components/native" {
         success: string;
       };
     };
-    space: string[];
+    space: number[];
     lineHeights: {
       title: string;
       copy: string;

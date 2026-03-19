@@ -1,10 +1,11 @@
-import { Text } from "react-native";
+import { View } from "react-native";
 import { Card } from "react-native-paper";
+import { SvgXml } from "react-native-svg";
 import { styled } from "styled-components/native";
 import open from "../../../../assets/svg/open.js";
 import star from "../../../../assets/svg/star.js";
-
-import { SvgXml } from "react-native-svg";
+import { Spacer } from "../../../components/spacer/spacer.component";
+import { Text } from "../../../components/typography/text.component";
 
 const restaurant = {
   name: "Farmhouse Kitchen Thai Cuisine",
@@ -17,19 +18,15 @@ const restaurant = {
   isClosedTemporarily: true,
 };
 
-const Info = styled.View`
-  padding: ${(props) => props.theme.space[3]};
-`;
+const Info = styled.View(({ theme }) => ({
+  padding: theme.space[3],
+}));
 
-// const Spacer = styled.View`
-//   padding: ${(props) => props.theme.space[2]};
-// `;
-
-const Rating = styled.View`
-  flex-direction: row;
-  padding-top: ${(props) => props.theme.space[2]};
-  padding-bottom: ${(props) => props.theme.space[2]};
-`;
+const Rating = styled.View(({ theme }) => ({
+  flexDirection: "row",
+  paddingTop: theme.space[2],
+  paddingBottom: theme.space[2],
+}));
 
 const Open = styled.View`
   /* margin-left: auto; */
@@ -43,65 +40,60 @@ const RatingOpenContainer = styled.View`
   align-items: center;
 `;
 
-const ClosedTemporarily = styled.Text`
-  color: ${(props) => props.theme.colors.ui.error};
-  font-family: ${(props) => props.theme.fonts.body};
-  font-size: ${(props) => props.theme.fontSize.body};
-  margin-right: ${(props) => props.theme.space[2]};
-`;
+const RestaurantCard = styled(Card)(({ theme }) => ({
+  backgroundColor: theme.colors.bg.primary,
+  marginBottom: theme.size[1],
+}));
 
-const RestaurantCard = styled(Card)`
-  background-color: ${(props) => props.theme.colors.bg.primary};
-  margin-bottom: ${(props) => props.theme.size[1]};
-`;
-const RestaurantCardCover = styled(Card.Cover)`
-  padding: ${(props) => props.theme.space[3]};
-  background-color: ${(props) => props.theme.colors.bg.primary};
-`;
-const TitleText = styled(Text)`
-  color: ${(props) => props.theme.colors.ui.primary};
-  font-family: ${(props) => props.theme.fonts.heading};
-  font-size: ${(props) => props.theme.fontSize.body};
-`;
-const Address = styled(Text)`
-  color: ${(props) => props.theme.colors.ui.primary};
-  font-family: ${(props) => props.theme.fonts.body};
-  font-size: ${(props) => props.theme.fontSize.caption};
-`;
+const RestaurantCardCover = styled(Card.Cover)(({ theme }) => ({
+  padding: theme.space[3],
+  backgroundColor: theme.colors.bg.primary,
+}));
 
-const ImageContainer = styled.Image`
-  margin-left: ${(props) => props.theme.space[2]};
-  width: 15px;
-  height: 15px;
-`;
+const ImageContainer = styled.Image(({ theme }) => ({
+  marginLeft: theme.space[2],
+  width: 15,
+  height: 15,
+}));
 
 export const RestaurantInfoCard = () => {
   const { name, icon, photo, address, isOpenNow, rating, isClosedTemporarily } =
     restaurant;
   const ratingArray = Array.from(new Array(Math.floor(rating)));
   return (
-    <RestaurantCard elevation={5}>
-      <RestaurantCardCover source={{ uri: photo }} />
-      <Info>
-        <TitleText>{name}</TitleText>
-        <RatingOpenContainer>
-          <Rating>
-            {ratingArray.map((_, index) => (
-              <SvgXml key={index} xml={star} width={20} height={20} />
-            ))}
-          </Rating>
-          <Open>
-            {isClosedTemporarily && (
-              <ClosedTemporarily>Closed Temporarily</ClosedTemporarily>
-            )}
-            {/* <Spacer $position="left" $size="small"> */}
-            {isOpenNow && <SvgXml xml={open} width={20} height={20} />}
-            {/* </Spacer> */}
-            <ImageContainer source={{ uri: icon }} />
-          </Open>
-        </RatingOpenContainer>
-        <Address>{address}</Address>
-      </Info>
-    </RestaurantCard>
+    <>
+      <RestaurantCard elevation={5}>
+        <RestaurantCardCover source={{ uri: photo }} />
+        <Info>
+          <Text $variant="label">{name}</Text>
+          <RatingOpenContainer>
+            <Rating>
+              {ratingArray.map((_, index) => (
+                <SvgXml key={index} xml={star} width={20} height={20} />
+              ))}
+            </Rating>
+
+            <Open>
+              {isClosedTemporarily && (
+                <Spacer $position="bottom" $size="small">
+                  <Text $variant="error">Closed Temporarily</Text>
+                </Spacer>
+              )}
+              {/* <Spacer $position="left" $size="small"> */}
+
+              {isOpenNow && <SvgXml xml={open} width={20} height={20} />}
+
+              <ImageContainer source={{ uri: icon }} />
+            </Open>
+          </RatingOpenContainer>
+          <Text $variant="caption">{address}</Text>
+        </Info>
+      </RestaurantCard>
+
+      <View style={{ backgroundColor: "blue" }}>
+        <Spacer $position="bottom" $size="large" />
+        <View style={{ height: 50, backgroundColor: "red" }} />
+      </View>
+    </>
   );
 };
