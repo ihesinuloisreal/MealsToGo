@@ -1,1 +1,1 @@
-export const size = ["8px", "16px", "32px", "64px", "128px"];
+export const size = [8, 16, 32, 64, 128, 256];

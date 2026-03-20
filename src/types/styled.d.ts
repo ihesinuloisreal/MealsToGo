@@ -35,7 +35,7 @@ declare module "styled-components/native" {
       title: string;
       copy: string;
     };
-    size: string[];
+    size: number[];
     fonts: {
       body: string;
       heading: string;
