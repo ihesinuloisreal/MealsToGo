@@ -1,8 +1,8 @@
 import { SvgXml } from "react-native-svg";
-import open from "../../../../../assets/svg/open.js";
-import star from "../../../../../assets/svg/star.js";
-import { Spacer } from "../../../../components/spacer/spacer.component.js";
-import { Text } from "../../../../components/typography/text.component.js";
+import open from "../../../../assets/svg/open.js";
+import star from "../../../../assets/svg/star.js";
+import { Spacer } from "../../../components/spacer/spacer.component";
+import { Text } from "../../../components/typography/text.component";
 import {
   ImageContainer,
   Info,
