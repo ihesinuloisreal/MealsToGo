@@ -3,4 +3,4 @@ export const lineHeights = {
   copy: "20px",
 };
 
-export const space = [0, 4, 8, 16, 32, 64];
+export const space = [2, 4, 8, 16, 32, 64];

@@ -1,16 +1,58 @@
 import { Card } from "react-native-paper";
 import { styled } from "styled-components/native";
 
-export const restaurant = {
-  name: "Farmhouse Kitchen Thai Cuisine",
-  icon: "https://maps.gstatic.com/mapfiles/place_api/icons/v1/png_71/lodging-71.png",
-  photo:
-    "https://media.istockphoto.com/id/1457433817/cs/fotografie/skupina-zdrav%C3%BDch-potravin-pro-flexitari%C3%A1nskou-stravu.jpg?s=612x612&w=0&k=20&c=JwN9ZVtPNaoIdQcVeH4-U0T3UZNuQJtHffSHNJTKWqk=",
-  address: "123 Main Street",
-  isOpenNow: true,
-  rating: 4,
-  isClosedTemporarily: true,
-};
+export const restaurant = [
+  {
+    name: "Farmhouse Kitchen Thai Cuisine",
+    icon: "https://maps.gstatic.com/mapfiles/place_api/icons/v1/png_71/lodging-71.png",
+    photo:
+      "https://media.istockphoto.com/id/1457433817/cs/fotografie/skupina-zdrav%C3%BDch-potravin-pro-flexitari%C3%A1nskou-stravu.jpg?s=612x612&w=0&k=20&c=JwN9ZVtPNaoIdQcVeH4-U0T3UZNuQJtHffSHNJTKWqk=",
+    address: "123 Main Street",
+    isOpenNow: true,
+    rating: 4,
+    isClosedTemporarily: true,
+  },
+  {
+    name: "Farmhouse Kitchen Thai Cuisin",
+    icon: "https://maps.gstatic.com/mapfiles/place_api/icons/v1/png_71/lodging-71.png",
+    photo:
+      "https://media.istockphoto.com/id/1457433817/cs/fotografie/skupina-zdrav%C3%BDch-potravin-pro-flexitari%C3%A1nskou-stravu.jpg?s=612x612&w=0&k=20&c=JwN9ZVtPNaoIdQcVeH4-U0T3UZNuQJtHffSHNJTKWqk=",
+    address: "123 Main Street",
+    isOpenNow: true,
+    rating: 4,
+    isClosedTemporarily: true,
+  },
+  {
+    name: "Farmhouse Kitchen Thai",
+    icon: "https://maps.gstatic.com/mapfiles/place_api/icons/v1/png_71/lodging-71.png",
+    photo:
+      "https://media.istockphoto.com/id/1457433817/cs/fotografie/skupina-zdrav%C3%BDch-potravin-pro-flexitari%C3%A1nskou-stravu.jpg?s=612x612&w=0&k=20&c=JwN9ZVtPNaoIdQcVeH4-U0T3UZNuQJtHffSHNJTKWqk=",
+    address: "123 Main Street",
+    isOpenNow: true,
+    rating: 4,
+    isClosedTemporarily: true,
+  },
+  {
+    name: "Farmhouse Kitchen Thai Cuisine1",
+    icon: "https://maps.gstatic.com/mapfiles/place_api/icons/v1/png_71/lodging-71.png",
+    photo:
+      "https://media.istockphoto.com/id/1457433817/cs/fotografie/skupina-zdrav%C3%BDch-potravin-pro-flexitari%C3%A1nskou-stravu.jpg?s=612x612&w=0&k=20&c=JwN9ZVtPNaoIdQcVeH4-U0T3UZNuQJtHffSHNJTKWqk=",
+    address: "123 Main Street",
+    isOpenNow: true,
+    rating: 4,
+    isClosedTemporarily: true,
+  },
+  {
+    name: "Farmhouse Kitchen Thai Cuisine2",
+    icon: "https://maps.gstatic.com/mapfiles/place_api/icons/v1/png_71/lodging-71.png",
+    photo:
+      "https://media.istockphoto.com/id/1457433817/cs/fotografie/skupina-zdrav%C3%BDch-potravin-pro-flexitari%C3%A1nskou-stravu.jpg?s=612x612&w=0&k=20&c=JwN9ZVtPNaoIdQcVeH4-U0T3UZNuQJtHffSHNJTKWqk=",
+    address: "123 Main Street",
+    isOpenNow: true,
+    rating: 4,
+    isClosedTemporarily: true,
+  },
+];
 
 export const Info = styled.View(({ theme }) => ({
   padding: theme.space[3],

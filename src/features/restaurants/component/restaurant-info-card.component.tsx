@@ -9,14 +9,31 @@ import {
   Open,
   Rating,
   RatingOpenContainer,
-  restaurant,
   RestaurantCard,
-  RestaurantCardCover,
+  RestaurantCardCover
 } from "./restaurant-infor-card.styles";
 
-export const RestaurantInfoCard = () => {
-  const { name, icon, photo, address, isOpenNow, rating, isClosedTemporarily } =
-    restaurant;
+interface RestaurantProp {
+  name: string;
+  icon: string;
+  photo: string;
+  address: string;
+  isOpenNow: boolean;
+  rating: number;
+  isClosedTemporarily: boolean;
+}
+
+export const RestaurantInfoCard = ({
+  name,
+  icon,
+  photo,
+  address,
+  isOpenNow,
+  rating,
+  isClosedTemporarily,
+}: RestaurantProp) => {
+  // const { name, icon, photo, address, isOpenNow, rating, isClosedTemporarily } =
+  //   restaurant;
   const ratingArray = Array.from(new Array(Math.floor(rating)));
   return (
     <>
