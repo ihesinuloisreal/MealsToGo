@@ -2,7 +2,6 @@ import { RestaurantsScreen } from "@/src/features/restaurants/screens/restaurant
 import { theme } from "@/src/infrastructure/theme";
 import { Lato_400Regular } from "@expo-google-fonts/lato";
 import { Oswald_400Regular, useFonts } from "@expo-google-fonts/oswald";
-import { StatusBar as ExpoStatusBar } from "expo-status-bar";
 import { ThemeProvider } from "styled-components/native";
 
 export default function HomeScreen() {
@@ -19,8 +18,6 @@ export default function HomeScreen() {
       <ThemeProvider theme={theme}>
         <RestaurantsScreen />
       </ThemeProvider>
-
-      <ExpoStatusBar style="auto" />
     </>
   );
 }
