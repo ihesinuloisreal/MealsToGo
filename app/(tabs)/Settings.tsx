@@ -1,10 +1,10 @@
 // app/details.tsx
 import { Text, View } from "react-native";
 
-export default function Details() {
+export default function Settings() {
   return (
     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <Text>Details Screen</Text>
+      <Text>Settings Screen</Text>
     </View>
   );
 }

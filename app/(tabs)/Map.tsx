@@ -2,10 +2,10 @@ import { Text, View } from "react-native";
 
 // ... other code from the previous section
 
-export default function DetailsScreen() {
+export default function MapScreen() {
   return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-      <Text>Details Screen</Text>
+      <Text>Map Screen</Text>
     </View>
   );
 }

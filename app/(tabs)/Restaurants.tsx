@@ -3,6 +3,7 @@ import { theme } from "@/src/infrastructure/theme";
 import { Lato_400Regular } from "@expo-google-fonts/lato";
 import { Oswald_400Regular, useFonts } from "@expo-google-fonts/oswald";
 import { ThemeProvider } from "styled-components/native";
+import { RestaurantServices } from "../../src/services/Restaurants/restaurants.service";
 
 export default function HomeScreen() {
   const [fontsLoaded] = useFonts({
@@ -13,6 +14,7 @@ export default function HomeScreen() {
   if (!fontsLoaded) {
     return null;
   }
+  console.log(RestaurantServices);
   return (
     <>
       <ThemeProvider theme={theme}>
