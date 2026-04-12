@@ -1,5 +1,5 @@
 import camelize from "camelize";
-import { mocks as rawMocks } from "./mock";
+import { mockImages, mocks as rawMocks } from "./mock";
 
 // type location = Record<'51.219448,4.402464' | '43.653225,-79.383186' | '41.878113,-87.629799' | '37.7749295,-122.4194155', string>;
 
@@ -21,10 +21,16 @@ export const RestaurantServices = async (
 
   return mock;
 };
-const restaurantsTransformed = ({
-  results,
+export const restaurantsTransformed = ({
+  results = [],
 }: RestaurantsResponse): RestaurantsResponse => {
   const mappedResult = results.map((restaurant) => {
+    restaurant.photos = restaurant.photos
+      ? restaurant.photos.map(() => {
+          return mockImages[Math.ceil(Math.random() * (mockImages.length - 1))];
+        })
+      : [];
+
     return {
       ...restaurant,
       isOpenNow: restaurant.opening_hours && restaurant.opening_hours.open_now,
@@ -34,11 +40,11 @@ const restaurantsTransformed = ({
 
   return camelize(mappedResult);
 };
-RestaurantServices()
-  .then(restaurantsTransformed)
-  .then((data) => {
-    console.log(data);
-  })
-  .catch((err: Error) => {
-    console.error(err.message);
-  });
+// RestaurantServices()
+//   .then(restaurantsTransformed)
+//   .then((data) => {
+//     console.log(data);
+//   })
+//   .catch((err: Error) => {
+//     console.error(err.message);
+//   });

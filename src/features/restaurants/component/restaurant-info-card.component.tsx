@@ -10,35 +10,35 @@ import {
   Rating,
   RatingOpenContainer,
   RestaurantCard,
-  RestaurantCardCover
+  RestaurantCardCover,
 } from "./restaurant-infor-card.styles";
 
 interface RestaurantProp {
   name: string;
   icon: string;
-  photo: string;
-  address: string;
+  photos: string;
+  vicinity: string;
   isOpenNow: boolean;
-  rating: number;
+  userRatingsTotal: number;
   isClosedTemporarily: boolean;
 }
 
 export const RestaurantInfoCard = ({
   name,
   icon,
-  photo,
-  address,
+  photos,
+  vicinity,
   isOpenNow,
-  rating,
+  userRatingsTotal,
   isClosedTemporarily,
 }: RestaurantProp) => {
   // const { name, icon, photo, address, isOpenNow, rating, isClosedTemporarily } =
   //   restaurant;
-  const ratingArray = Array.from(new Array(Math.floor(rating)));
+  const ratingArray = Array.from(new Array(Math.floor(userRatingsTotal)));
   return (
     <>
       <RestaurantCard elevation={5}>
-        <RestaurantCardCover source={{ uri: photo }} />
+        <RestaurantCardCover source={{ uri: photos }} />
         <Info>
           <Text $variant="label">{name}</Text>
           <RatingOpenContainer>
@@ -61,7 +61,7 @@ export const RestaurantInfoCard = ({
               </Spacer>
             </Open>
           </RatingOpenContainer>
-          <Text $variant="caption">{address}</Text>
+          <Text $variant="caption">{vicinity}</Text>
         </Info>
       </RestaurantCard>
     </>

@@ -3,7 +3,9 @@ import { FlatList, Platform, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { styled } from "styled-components/native";
 import { RestaurantInfoCard } from "../component/restaurant-info-card.component";
-import { restaurant } from "../component/restaurant-infor-card.styles";
+// import { restaurant } from "../component/restaurant-infor-card.styles";
+import { RestaurantContext } from "@/src/services/Restaurants/restaurants.context";
+import { useContext } from "react";
 
 const SafeAreaViewContainer = styled(SafeAreaView)(({ theme }) => ({
   flex: 1,
@@ -21,35 +23,39 @@ const ListView = styled(View)(({ theme }) => ({
 interface RestaurantItem {
   name: string;
   icon: string;
-  photo: string;
-  address: string;
+  photos: string;
+  vicinity: string;
   isOpenNow: boolean;
-  rating: number;
+  userRatingsTotal: number;
   isClosedTemporarily: boolean;
 }
 
 const renderRestaurantItem = ({ item }: { item: RestaurantItem }) => {
+  const imageUrl = Array.isArray(item?.photos) ? item.photos[0] : item?.photos;
+  console.log(imageUrl);
   return (
     <RestaurantInfoCard
       name={item.name}
       icon={item.icon}
-      photo={item.photo}
-      address={item.address}
+      photos={imageUrl}
+      vicinity={item.vicinity}
       isOpenNow={item.isOpenNow}
-      rating={item.rating}
+      userRatingsTotal={item.userRatingsTotal}
       isClosedTemporarily={item.isClosedTemporarily}
     />
   );
 };
 
 export const RestaurantsScreen = () => {
+  const { isLoading, error, restaurants } = useContext(RestaurantContext);
+  // console.log(restaurants);
   return (
     <SafeAreaViewContainer>
       <SearchBarComponent />
 
       <ListView>
         <FlatList
-          data={restaurant}
+          data={restaurants}
           renderItem={renderRestaurantItem}
           keyExtractor={(item) => item.name}
         />
