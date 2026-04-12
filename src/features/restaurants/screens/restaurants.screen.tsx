@@ -23,7 +23,7 @@ const ListView = styled(View)(({ theme }) => ({
 interface RestaurantItem {
   name: string;
   icon: string;
-  photos: string;
+  photos: string[];
   vicinity: string;
   isOpenNow: boolean;
   userRatingsTotal: number;
@@ -31,8 +31,8 @@ interface RestaurantItem {
 }
 
 const renderRestaurantItem = ({ item }: { item: RestaurantItem }) => {
-  const imageUrl = Array.isArray(item?.photos) ? item.photos[0] : item?.photos;
-  console.log(imageUrl);
+  const imageUrl = Array.isArray(item?.photos) ? item?.photos[0] : item?.photos;
+
   return (
     <RestaurantInfoCard
       name={item.name}
@@ -48,7 +48,10 @@ const renderRestaurantItem = ({ item }: { item: RestaurantItem }) => {
 
 export const RestaurantsScreen = () => {
   const { isLoading, error, restaurants } = useContext(RestaurantContext);
+
   // console.log(restaurants);
+  // const image = mockImages[Math.ceil(Math.random() * (mockImages.length - 1))];
+
   return (
     <SafeAreaViewContainer>
       <SearchBarComponent />
@@ -57,7 +60,7 @@ export const RestaurantsScreen = () => {
         <FlatList
           data={restaurants}
           renderItem={renderRestaurantItem}
-          keyExtractor={(item) => item.name}
+          keyExtractor={(item, index) => `${item.name}-${index}`}
         />
       </ListView>
     </SafeAreaViewContainer>

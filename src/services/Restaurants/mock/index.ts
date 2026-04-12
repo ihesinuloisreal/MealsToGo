@@ -32,10 +32,10 @@ export const mocks: Record<LocationKey, RestaurantsResponse> = {
 
 export const mockImages = [
   "https://media.istockphoto.com/id/1457433817/cs/fotografie/skupina-zdrav%C3%BDch-potravin-pro-flexitari%C3%A1nskou-stravu.jpg?s=612x612&w=0&k=20&c=JwN9ZVtPNaoIdQcVeH4-U0T3UZNuQJtHffSHNJTKWqk=",
-  "https://media.istockphoto.com/id/1457433817/cs/fotografie/skupina-zdrav%C3%BDch-potravin-pro-flexitari%C3%A1nskou-stravu.jpg?s=612x612&w=0&k=20&c=JwN9ZVtPNaoIdQcVeH4-U0T3UZNuQJtHffSHNJTKWqk=",
-  "https://www.foodiesfeed.com/wp-content/uploads/2020/08/detail-of-pavlova-strawberry-piece-of-cake-600x800.jpg",
-  "https://www.foodiesfeed.com/wp-content/uploads/2019/04/mae-mu-baking-600x750.jpg",
-  "https://www.foodiesfeed.com/wp-content/uploads/2019/04/mae-mu-pancakes-600x750.jpg",
-  "https://www.foodiesfeed.com/wp-content/uploads/2019/02/messy-pizza-on-a-black-table-600x400.jpg",
-  "https://www.foodiesfeed.com/wp-content/uploads/2019/02/pizza-ready-for-baking-600x400.jpg",
+  "https://pub-aaa82e9851064d22b954c3ebbafc9ae6.r2.dev/legacy/thumbnails/pizza-close-up-TeFcb0afSLRk_8XxoEgvH.webp",
+  "https://pub-aaa82e9851064d22b954c3ebbafc9ae6.r2.dev/legacy/thumbnails/pizza-salami-DGmC7UGytWmaeO5xx0fbK.webp",
+  "https://media.istockphoto.com/id/2194028854/photo/hand-spreading-tomato-sauce-on-pizza-dough-with-a-ladle-preparing-homemade-italian-pizza-on-a.jpg?s=1024x1024&w=is&k=20&c=6uNy31m-xPoGqJLcejOzrUbEBy_wk7PuvH1lmkGFxFQ=",
+  "https://media.istockphoto.com/id/2169012093/photo/whats-on-your-pizza.jpg?s=1024x1024&w=is&k=20&c=ivIPWOLjI0CPuoRJ3P-tHb5LLCT1dQHCdYyqcezjYjM=",
+  "https://pub-aaa82e9851064d22b954c3ebbafc9ae6.r2.dev/legacy/thumbnails/pizza-with-pineapple-and-thin-crust-VvglKzvbJ0IiJ1mFMWBG5.webp",
+  "https://pub-aaa82e9851064d22b954c3ebbafc9ae6.r2.dev/legacy/thumbnails/pizza-fresh-out-of-oven-close-up-8TlGzKDUFdFzfAWhd9qVt.webp",
 ];

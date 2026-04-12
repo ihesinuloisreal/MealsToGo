@@ -34,7 +34,10 @@ export const RestaurantInfoCard = ({
 }: RestaurantProp) => {
   // const { name, icon, photo, address, isOpenNow, rating, isClosedTemporarily } =
   //   restaurant;
-  const ratingArray = Array.from(new Array(Math.floor(userRatingsTotal)));
+  // const ratingArray = Array.from(new Array(Math.floor(userRatingsTotal)));
+  const ratingArray = Array.from({
+    length: Math.floor(userRatingsTotal || 0),
+  });
   return (
     <>
       <RestaurantCard elevation={5}>

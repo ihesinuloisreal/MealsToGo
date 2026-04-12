@@ -6,12 +6,12 @@ import {
 
 type Restaurant = {
   name: string;
+  icon: string;
+  photos: string[];
   vicinity: string;
-  rating?: number;
-  userRatingsTotal?: number;
-  openingHours?: {
-    openNow: boolean;
-  };
+  isOpenNow: boolean;
+  userRatingsTotal: number;
+  isClosedTemporarily: boolean;
 };
 
 type RestaurantsResponse = {
@@ -48,8 +48,9 @@ export const RestaurantContextProvider = ({
       RestaurantServices()
         .then(restaurantsTransformed)
         .then((data: RestaurantsResponse) => {
+          setRestaurants(data.results);
           setIsLoading(false);
-          setRestaurants(data);
+          console.log("Record retrieved");
         })
         .catch((err) => {
           setIsLoading(false);
