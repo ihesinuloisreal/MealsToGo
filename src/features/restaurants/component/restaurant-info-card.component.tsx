@@ -1,38 +1,72 @@
+import { SvgXml } from "react-native-svg";
+import open from "../../../../assets/svg/open.js";
+import star from "../../../../assets/svg/star.js";
+import { Spacer } from "../../../components/spacer/spacer.component";
+import { Text } from "../../../components/typography/text.component";
+import {
+  ImageContainer,
+  Info,
+  Open,
+  Rating,
+  RatingOpenContainer,
+  RestaurantCard,
+  RestaurantCardCover,
+} from "./restaurant-infor-card.styles";
 
-import { StyleSheet, Text } from 'react-native';
-import { Card } from 'react-native-paper';
-
-const restaurant = {
-    name: 'Farmhouse Kitchen Thai Cuisine',
-    icon: 'https://maps.gstatic.com/mapfiles/place_api/icons/v1/png_71/lodging-71.png',
-    photo: 'https://media.istockphoto.com/id/1457433817/cs/fotografie/skupina-zdrav%C3%BDch-potravin-pro-flexitari%C3%A1nskou-stravu.jpg?s=612x612&w=0&k=20&c=JwN9ZVtPNaoIdQcVeH4-U0T3UZNuQJtHffSHNJTKWqk=',
-    address: '123 Main Street',
-    isOpenNow: true,
-    rating: 4,
-    isClosedTemporarily: false,
-
+interface RestaurantProp {
+  name: string;
+  icon: string;
+  photos: string;
+  vicinity: string;
+  isOpenNow: boolean;
+  userRatingsTotal: number;
+  isClosedTemporarily: boolean;
 }
 
-export const RestaurantInfoCard = () => {
-    const { name, icon, photo, address, isOpenNow, rating, isClosedTemporarily } = restaurant;
-    return (
-        <Card elevation={5} style={styles.card}>
-            <Card.Cover source={{ uri: photo }} style={styles.cover} />
-              <Text style={styles.title}>{name}</Text>
-        </Card>
-    );
-};
+export const RestaurantInfoCard = ({
+  name,
+  icon,
+  photos,
+  vicinity,
+  isOpenNow,
+  userRatingsTotal,
+  isClosedTemporarily,
+}: RestaurantProp) => {
+  // const { name, icon, photo, address, isOpenNow, rating, isClosedTemporarily } =
+  //   restaurant;
+  // const ratingArray = Array.from(new Array(Math.floor(userRatingsTotal)));
+  const ratingArray = Array.from({
+    length: Math.floor(userRatingsTotal || 0),
+  });
+  return (
+    <>
+      <RestaurantCard elevation={5}>
+        <RestaurantCardCover source={{ uri: photos }} />
+        <Info>
+          <Text $variant="label">{name}</Text>
+          <RatingOpenContainer>
+            <Rating>
+              {ratingArray.map((_, index) => (
+                <SvgXml key={index} xml={star} width={20} height={20} />
+              ))}
+            </Rating>
 
-const styles = StyleSheet.create({
-    card: {
-        backgroundColor: 'white',
-        marginBottom: 16,
-    },
-    cover: {
-        padding: 20,
-        backgroundColor: 'transparent',
-    },
-    title: {
-        padding: 16,
-    },
-})
+            <Open>
+              {isClosedTemporarily && (
+                <Spacer $position="right" $size="small">
+                  <Text $variant="error">Closed Temporarily</Text>
+                </Spacer>
+              )}
+
+              {isOpenNow && <SvgXml xml={open} width={20} height={20} />}
+              <Spacer $position="top" $size="small">
+                <ImageContainer source={{ uri: icon }} />
+              </Spacer>
+            </Open>
+          </RatingOpenContainer>
+          <Text $variant="caption">{vicinity}</Text>
+        </Info>
+      </RestaurantCard>
+    </>
+  );
+};
